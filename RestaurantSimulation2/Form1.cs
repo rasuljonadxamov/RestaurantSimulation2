@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+
 namespace RestaurantSimulation2
 {
     public partial class Form1 : Form
@@ -19,22 +20,12 @@ namespace RestaurantSimulation2
         public Form1()
         {
             InitializeComponent();
-
             cook = new Cook();
             server = new Server(cook);
 
-            cmbDrink.Items.AddRange(new[] { "Tea", "Coca Cola", "Pepsi", "No drink" });
+            cmbDrink.Items.Clear();
+            cmbDrink.Items.AddRange(new[] { "Tea", "CocaCola", "Pepsi", "NoDrink" });
             cmbDrink.SelectedIndex = 0;
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-            Console.WriteLine("Hi label3_Click");
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-            Console.WriteLine("Hi label4_Click");
         }
 
         private void btnReceive_Click(object sender, EventArgs e)
@@ -42,43 +33,26 @@ namespace RestaurantSimulation2
             int ch = (int)nudChicken.Value;
             int eg = (int)nudEgg.Value;
 
-            MenuItem drink;
-            switch (cmbDrink.SelectedItem.ToString())
-            {
-                case "Tea":
-                    drink = MenuItem.Tea;
-                    break;
-                case "Coca Cola":
-                    drink = MenuItem.CocaCola;
-                    break;
-                case "Pepsi":
-                    drink = MenuItem.Pepsi;
-                    break;
-                default:
-                    drink = MenuItem.NoDrink;
-                    break;
-            }
+            MenuItem drink = (MenuItem)Enum.Parse(typeof(MenuItem), cmbDrink.SelectedItem.ToString());
 
             server.ReceiveRequest(ch, eg, drink);
 
             customerCount++;
+            MessageBox.Show($"Request received from customer {customerCount - 1}");
+
             nudChicken.Value = 0;
             nudEgg.Value = 0;
-            cmbDrink.SelectedIndex = 0;
-
-            MessageBox.Show($"Request received from customer {customerCount - 1}");
         }
 
         private void btnSend_Click_1(object sender, EventArgs e)
         {
             server.SendAllToCook();
-            MessageBox.Show("All requests sent to Cook and prepared.");
+            MessageBox.Show("All requests sent to Cook and prepared via Order objects.");
         }
 
         private void btnServe_Click_1(object sender, EventArgs e)
         {
             txtResults.Text = server.ServeAndGetResults();
         }
-
     }
 }
