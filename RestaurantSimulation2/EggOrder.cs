@@ -9,7 +9,6 @@ public class EggOrder : Order
     public EggOrder(int quantity) : base(quantity)
     {
         instanceCount++;
-        // Requirement: Quality null every 2nd, 4th, etc.
         if (instanceCount % 2 == 0) quality = null;
         else quality = rand.Next(1, 101);
     }
@@ -18,12 +17,13 @@ public class EggOrder : Order
 
     public void Crack()
     {
-        // Exception if quality is low (simulates rotten)
         if (quality.HasValue && quality < 25)
             throw new Exception("Rotten egg detected!");
     }
 
-    public void DiscardShell() { /* Logic for shell disposal */ }
+    public void DiscardShell() {
+        Console.WriteLine("DiscardShell");
+    }
 
     public override string Cook()
     {
@@ -40,7 +40,7 @@ public class EggOrder : Order
             }
             finally
             {
-                DiscardShell(); // Always discard shell
+                DiscardShell(); 
             }
         }
         return $"Cooked {quantity} eggs. " + (rottenFound ? "Warning: Rotten found!" : "All good.");

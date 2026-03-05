@@ -1,8 +1,12 @@
-﻿public class ChickenOrder : Order
+﻿using System;
+
+public class ChickenOrder : Order
 {
     public ChickenOrder(int quantity) : base(quantity) { }
 
-    public void CutUp() { /* Logic for cutting */ }
+    public void CutUp() {
+        Console.WriteLine("CutUp");
+    }
 
     public override string Cook()
     {
